@@ -18,10 +18,6 @@ function getComputerChoice() {
     return compChoice;
 }
 
-// Test getComputerChoice in Console (a temporary call for testing)
-
-//console.log(getComputerChoice());
-
 // Create getHumanChoice
 
 function getHumanChoice() {
@@ -29,18 +25,11 @@ function getHumanChoice() {
     return userChoice;
 }
 
-// Test getHumanChoice in Console
-
-//console.log(getHumanChoice());
-
 // A useful function to capitalize only first letter of a string
 
 function capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
 }
-
-//Test one round
-//playRound(getHumanChoice(), getComputerChoice());
 
 // The logic to play an entire game of 5 rounds
 
