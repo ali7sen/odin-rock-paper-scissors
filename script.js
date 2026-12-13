@@ -1,20 +1,36 @@
+// Create getComputerChoice
+
 function getComputerChoice(){
-    const random_label = Math.floor(Math.random() * 3);
-    const comp_choice = None;
-    if(random_label == 0){
-        comp_choice = "rock";
+    const randomLabel = Math.floor(Math.random() * 3);
+    let compChoice = " ";
+    if(randomLabel == 0){
+        compChoice = "rock";
     } 
 
-    else if(random_label == 1){
-        comp_choice = "paper";
+    else if(randomLabel == 1){
+        compChoice = "paper";
     }
 
     else {
-        comp_choice = "scissors";
+        compChoice = "scissors";
     }
 
-    return comp_choice;
+    return compChoice;
 }
 
-//Test getComputerChoice in Console
+// Test getComputerChoice in Console
+
 console.log(getComputerChoice());
+
+// Create getHumanChoice
+
+function getHumanChoice(){
+    let userChoice = prompt("Choose rock, paper, or scissors: ");
+    let cleanUserChoice = userChoice.toLowerCase().trim()
+    return userChoice;
+}
+
+// Test getHumanChoice in Console
+
+console.log(getHumanChoice());
+
