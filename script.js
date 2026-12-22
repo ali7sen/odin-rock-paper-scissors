@@ -18,20 +18,13 @@ function getComputerChoice() {
     return compChoice;
 }
 
-// Create getHumanChoice
-
-function getHumanChoice() {
-    const userChoice = prompt("Choose rock, paper, or scissors: ");
-    return userChoice;
-}
-
 // A useful function to capitalize only first letter of a string
 
 function capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
-// The logic to play an entire game of 5 rounds
+// The logic to play an entire game till either wins at a score of 5
 
 function playGame() {
 
@@ -40,55 +33,54 @@ function playGame() {
     let humanScore = 0;
     let computerScore = 0;
 
+    const round = document.querySelector(".round-results");
+    const score = document.querySelector(".updated-score");
+
     // One Round
 
     function playRound(humanChoice, computerChoice) {
 
         humanChoice = humanChoice.toLowerCase().trim();
         if (humanChoice === computerChoice) {
-            console.log(`It's a draw! You both chose ${humanChoice}.`);
+            round.textContent = `It's a draw! You both chose ${humanChoice}.`;
         }
 
         else if ((humanChoice === "rock" && computerChoice === "scissors") ||
             (humanChoice === "paper" && computerChoice === "rock") || (humanChoice === "scissors" && computerChoice === "paper")) {
-            console.log(`You win! ${capitalizeFirstLetter(humanChoice)} beats ${capitalizeFirstLetter(computerChoice)}.`);
+            round.textContent = `You win! ${capitalizeFirstLetter(humanChoice)} beats ${capitalizeFirstLetter(computerChoice)}.`;
             humanScore++;
         }
 
         else {
-            console.log(`You lose! ${capitalizeFirstLetter(computerChoice)} beats ${capitalizeFirstLetter(humanChoice)}.`);
+            round.textContent = `You lose! ${capitalizeFirstLetter(computerChoice)} beats ${capitalizeFirstLetter(humanChoice)}.`;
             computerScore++;
         }
-        console.log(`Score - You: ${humanScore} | Computer: ${computerScore}`);
+        score.textContent = `Score - You: ${humanScore} | Computer: ${computerScore}`;
+
+        //Declare the winner
+
+        if(humanScore === 5 ||  computerScore === 5) {
+            if(humanScore === 5)round.textContent = "You Won!";
+            else round.textContent = "You Lose!";
+            score.textContent = `Final Score - You: ${humanScore} | Computer: ${computerScore}`;
+            rock.disabled = true;
+            paper.disabled = true;
+            scissors.disabled = true;
+        }
+        
     }
 
-    //Play 5 rounds assuming the user always enters a valid input
-    //for (let i = 1; i <= 5; i++) {
-      //  playRound(getHumanChoice(), getComputerChoice());
-    //}
 
-    //Declare the winner
-    console.log(`Final Score (after 5 rounds) - You: ${humanScore} | Computer: ${computerScore}`);
-    if(humanScore === computerScore){
-        console.log("It's a tie!");
-    }
+    const rock = document.querySelector(".Rock");
+    rock.addEventListener("click", () => playRound("rock", getComputerChoice()));
+    
+    const paper = document.querySelector(".Paper");
+    paper.addEventListener("click", () => playRound("paper", getComputerChoice()));
+    
+    const scissors = document.querySelector(".Scissors");
+    scissors.addEventListener("click", () => playRound("scissors", getComputerChoice()));
+    
 
-    else if(humanScore > computerScore){
-        console.log("You Won!");
-    }
-
-    else{
-        console.log("You lost!");
-    }
 }
 
 playGame();
-
-const rock = document.querySelector(".Rock");
-rock.addEventListener("click", () => playRound("rock", getComputerChoice()));
-
-const paper = document.querySelector(".Paper");
-paper.addEventListener("click", () => playRound("paper", getComputerChoice()));
-
-const scissors = document.querySelector(".Scissors");
-scissors.addEventListener("click", () => playRound("scissors", getComputerChoice()));
