@@ -63,9 +63,9 @@ function playGame() {
     }
 
     //Play 5 rounds assuming the user always enters a valid input
-    for (let i = 1; i <= 5; i++) {
-        playRound(getHumanChoice(), getComputerChoice());
-    }
+    //for (let i = 1; i <= 5; i++) {
+      //  playRound(getHumanChoice(), getComputerChoice());
+    //}
 
     //Declare the winner
     console.log(`Final Score (after 5 rounds) - You: ${humanScore} | Computer: ${computerScore}`);
@@ -83,3 +83,12 @@ function playGame() {
 }
 
 playGame();
+
+const rock = document.querySelector(".Rock");
+rock.addEventListener("click", () => playRound("rock", getComputerChoice()));
+
+const paper = document.querySelector(".Paper");
+paper.addEventListener("click", () => playRound("paper", getComputerChoice()));
+
+const scissors = document.querySelector(".Scissors");
+scissors.addEventListener("click", () => playRound("scissors", getComputerChoice()));
