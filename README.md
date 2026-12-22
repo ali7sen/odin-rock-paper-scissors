@@ -4,24 +4,31 @@ This repository contains my Rock Paper Scissors project for The Odin Project's F
 
 ## Description
 
-This is the first version of a Rock Paper Scissors game, built using JavaScript without a graphical user interface (GUI).
+The game was initially developed using JavaScript, with user input handled through prompts and results displayed in the browser's developer console.
+
+The second version introduces a graphical user interface (GUI) using HTML, CSS and JavaScript DOM manipulation.
 
 ## How to Play
 
-Open `index.html` in your browser. The player enters their choice through a prompt box, and the results are displayed in the browser's developer console.
+Open `index.html` in your browser.
 
-The game assumes that the player enters a valid choice: rock, paper, or scissors. Input is case-insensitive, and leading and trailing spaces are ignored.
+- Choose Rock, Paper or Scissors by clicking the corresponding button.
+- The computer randomly selects its choice each round.
+- The result and updated score are displayed after each round.
+- A draw awards no points to either player.
+- The first player to reach five points wins the game.
+- Click Play Again to reset the game.
 
-Each game consists of five rounds. The score is displayed after each round, followed by the final score and the overall winner.
+## What I Practiced
 
-## Current Limitations
-
-- The game has no graphical interface or styling.
-- The player needs to access the browser's developer console to follow the results.
-- Invalid inputs and cancelled prompts are not handled.
+- JavaScript functions, conditionals and random number generation.
+- DOM manipulation and event listeners.
+- Managing game state and updating the user interface.
+- Styling and positioning elements using CSS and Flexbox.
+- Working with Git branches and merging changes.
 
 ## Future Improvements
 
-- Implement input validation.
-- Build a graphical interface using HTML, CSS and DOM manipulation.
 - Add animations to make the game more engaging.
+- Improve responsiveness on smaller screens.
+- Display both players' selections visually after each round.
