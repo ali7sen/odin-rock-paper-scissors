@@ -32,3 +32,7 @@ Open `index.html` in your browser.
 - Add animations to make the game more engaging.
 - Improve responsiveness on smaller screens.
 - Display both players' selections visually after each round.
+
+## Live Preview
+
+[Play Rock Paper Scissors](https://ali7sen.github.io/odin-rock-paper-scissors/)
